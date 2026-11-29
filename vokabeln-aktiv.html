@@ -412,8 +412,8 @@ var DATA=RAW.map(function(r){return {u:r[0],ut:r[1],de:r[2],art:r[3],pl:r[4],zh:
 
   function rowHtml(w){
     var isDone=!!done[w.key];
-    var art=w.art?'<span class="art '+artClass(w.art)+'">'+esc(w.art)+'</span>':'';
-    var pl=w.pl?'<span class="pl">Pl. '+esc(w.pl)+'</span>':'';
+    var art=w.art?'<span class="art '+artClass(w.art)+'">'+esc(w.art)+'</span> ':'';
+    var pl=w.pl?' <span class="pl">Pl. '+esc(w.pl)+'</span>':'';
     return '<div class="row '+(w.tier==='A'?'ta':'tp')+(isDone?' done':'')+'" data-key="'+esc(w.key)+'">'+
       '<button class="know'+(isDone?' on':'')+'" aria-label="标记已掌握">✓</button>'+
       '<span class="badge '+(w.tier==='A'?'a':'p')+'">'+(w.tier==='A'?'✍️ 会拼':'👀 认读')+'</span>'+
