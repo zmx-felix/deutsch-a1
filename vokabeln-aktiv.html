@@ -339,6 +339,7 @@ var DATA=RAW.map(function(r){return {u:r[0],ut:r[1],de:r[2],art:r[3],pl:r[4],zh:
     return String(s||'').replace(/^(der|die|das)\s+/i,'');
   }
   function sameAnswer(input, target){
+    target=String(target||'').split(',')[0];
     var a=normSp(stripArt(input)), b=normSp(stripArt(target));
     if(a===b) return true;
     if(a.replace(/\s/g,'')===b.replace(/\s/g,'')) return true;
@@ -505,7 +506,7 @@ var DATA=RAW.map(function(r){return {u:r[0],ut:r[1],de:r[2],art:r[3],pl:r[4],zh:
   });
 
   function openTest(unit){
-    var pool=DATA.filter(function(w){ return w.tier==='A' && (!unit || w.u===unit); });
+    var pool=DATA.filter(function(w){ return w.tier==='A' && (!unit || w.u===unit) && !/[,…\/]/.test(w.de) && w.de.indexOf(',')<0; });
     if(!pool.length){ toast('这里没有“会拼”词'); return; }
     pool=pool.slice().sort(function(){ return Math.random()-0.5; });
     if(!unit && pool.length>40) pool=pool.slice(0,40);
