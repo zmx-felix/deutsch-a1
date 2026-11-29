@@ -187,6 +187,10 @@
     font-size:12.5px;padding:8px 14px;border-radius:99px;pointer-events:none;transition:.25s;z-index:80}
   .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  .foot{max-width:920px;margin:34px auto 0;padding:18px 14px 30px;border-top:1px solid var(--line);color:var(--faint);font-size:11.5px;line-height:1.8}
+  .foot a{color:#6c7a71;text-decoration:none;border-bottom:1px dotted #c9bfa8}
+  .foot a:hover{color:#8a5a00;border-color:#e8a90c}
+  .foot p{margin:0}
   @media (max-width:640px){
     h1{font-size:25px}
     .rules{grid-template-columns:1fr}
@@ -222,7 +226,7 @@
 <main>
   <div class="wrap">
     <section class="hero">
-      <div class="kicker">Netzwerk neu A1 · 1762 个词条</div>
+      <div class="kicker">Netzwerk neu A1 · <span id="kTotal">1761</span> 个词条</div>
       <h1 class="serif">哪些词<em class="a">必须会拼</em>，<br>哪些词<em class="p">认得就行</em></h1>
       <p class="lede">同一个词表，备考时的要求并不一样。写作和口语要主动用的词，拼错就丢分；只在阅读、听力里出现的词，看到能反应过来就够了。下面按这两个标准把每个词标了出来。</p>
       <div class="statrow">
@@ -276,6 +280,10 @@
 
     <div id="list"></div>
   </div>
+  <footer class="foot">
+    <p>词表来源：<a href="vokabeln-blind.html">Netzwerk neu A1 · 课后词汇</a>　分级参考：<a href="goethe-a1-wortliste.pdf">Goethe-Zertifikat A1 Wortliste</a></p>
+    <p>共 <span id="fTotal">1761</span> 个词条：<b id="fA">1108</b> 个要会拼 · <b id="fP">653</b> 个认读即可。分级是备考建议，不是官方标注；觉得哪个词分得不对，按自己的考试目标调整即可。</p>
+  </footer>
 </main>
 
 <div class="study" id="study" hidden>
@@ -380,6 +388,10 @@ var DATA=RAW.map(function(r){return {u:r[0],ut:r[1],de:r[2],art:r[3],pl:r[4],zh:
 
   /* ---------- toolbar ---------- */
   document.getElementById('numA').textContent=totalA;
+  document.getElementById('kTotal').textContent=total;
+  document.getElementById('fTotal').textContent=total;
+  document.getElementById('fA').textContent=totalA;
+  document.getElementById('fP').textContent=totalP;
   document.getElementById('numP').textContent=totalP;
   document.getElementById('cAll').textContent=total;
   document.getElementById('cA').textContent=totalA;
